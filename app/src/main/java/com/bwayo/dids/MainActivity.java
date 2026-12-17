@@ -48,11 +48,14 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                String appUrl = "file:///android_asset/index.html";
-                if (url != null && url.startsWith(appUrl)) return false;
                 try {
                     Uri uri = Uri.parse(url);
                     String scheme = uri.getScheme();
+                    String host = uri.getHost();
+                    if (("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme))
+                            && "jblgwbisdonkczbwvnya.supabase.co".equalsIgnoreCase(host)) {
+                        return false;
+                    }
                     if ("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme)) {
                         startActivity(new Intent(Intent.ACTION_VIEW, uri));
                     }
@@ -79,7 +82,7 @@ public class MainActivity extends Activity {
             }
         });
         web.setBackgroundColor(Color.WHITE);
-        web.loadUrl("file:///android_asset/index.html");
+        web.loadUrl("https://jblgwbisdonkczbwvnya.supabase.co/functions/v1/bwayo-dids");
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
     }

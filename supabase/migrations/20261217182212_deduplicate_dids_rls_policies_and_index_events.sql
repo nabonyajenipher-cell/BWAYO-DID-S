@@ -1,0 +1,14 @@
+drop policy if exists "Admins read admin assignment" on public.admin_users;
+drop policy if exists "Admins read click events" on public.click_events;
+drop policy if exists "Admins delete links" on public.links;
+drop policy if exists "Admins insert links" on public.links;
+drop policy if exists "Admins can view all links" on public.links;
+drop policy if exists "Public can view active links" on public.links;
+drop policy if exists "Admins update links" on public.links;
+drop policy if exists "Admins delete profiles" on public.profiles;
+drop policy if exists "Admins insert profiles" on public.profiles;
+drop policy if exists "Admins can view all profiles" on public.profiles;
+drop policy if exists "Public can view active profiles" on public.profiles;
+drop policy if exists "Admins update profiles" on public.profiles;
+create index if not exists click_events_link_id_idx on public.click_events (link_id) where link_id is not null;
+create index if not exists click_events_profile_id_idx on public.click_events (profile_id) where profile_id is not null;

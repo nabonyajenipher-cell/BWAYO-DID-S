@@ -1,39 +1,57 @@
 # BWAYO DID'S
 
-A blue-and-white public profile and link directory, with an Android WebView wrapper.
+A public profile and link directory with a native Android WebView app.
 
-## Download the Android app
+## Website
 
-**[Download BWAYO-DIDS.apk](https://github.com/nabonyajenipher-cell/BWAYO-DID-S/raw/refs/heads/main/BWAYO-DIDS.apk)**
+Open BWAYO DID'S: https://jblgwbisdonkczbwvnya.supabase.co/functions/v1/bwayo-dids
 
-The APK is stored in this repository's main branch. On Android, download the file and open it to install. Android may ask you to allow installation from your browser or file manager.
+The public site is served by the active Supabase Edge Function bwayo-dids. GitHub Pages remains an optional fallback, not the active host.
 
-## Included
-- Responsive public directory and profile search
-- Profile cards, categories, descriptions and optional photo URLs
-- Add, edit and delete profile interface
-- Link buttons and profile sharing
-- Rotating photo backgrounds
-- Android APK build workflow
+## Android app
 
-## Important prototype limitations
-The first version stores profile data in each visitor's browser using localStorage. Profiles do not yet synchronize between visitors or devices. The admin prompt is only a demonstration and is NOT secure authentication; the admin code is visible in the website source. Do not publish confidential data or rely on it to restrict access.
+Download the APK: https://github.com/nabonyajenipher-cell/BWAYO-DID-S/raw/refs/heads/main/BWAYO-DIDS.apk
 
-Before public production use, connect a server-side database (for example Supabase), enforce admin permissions with server-side authentication and row-level security, and move profile records out of localStorage.
+The APK includes the seven rotating background photos and uses the same online Supabase directory as the website. An internet connection is required for online profiles, admin sign-in, photo uploads and activity tracking.
 
-## Website publishing
-The GitHub Pages workflow is configured, but GitHub Pages has not deployed successfully yet because the repository's Pages site is not enabled for Actions deployment. The site URL, once Pages is enabled and deployment succeeds, is:
+## Features
 
-https://nabonyajenipher-cell.github.io/BWAYO-DID-S/
+- Public searchable directory of profiles, creators and businesses
+- Profile photos, categories, descriptions and multiple named links
+- Featured and suspended profiles
+- Profile sharing, QR codes and downloadable profile details
+- Admin dashboard for adding, editing and deleting profiles
+- Profile photo uploads to Supabase Storage
+- Click and profile activity analytics
+- Seven rotating background photos
+- Android APK build and automatic publishing workflow
 
-## APK builds
-Every push to `main` starts the **Build BWAYO DID'S APK** workflow. The latest successful build is also copied into the repository as `BWAYO-DIDS.apk`.
+## Backend and access control
 
-The Android app loads the website, so an internet connection is required for the online directory.
+The live backend is the dedicated Supabase project BWAYO-DIDS. The client uses a public publishable key; no service-role or secret key is included in the browser or Android app.
 
-## Build locally
-Requires JDK 17 and Gradle 8.9:
-```bash
-gradle assembleDebug
-```
-APK output: `app/build/outputs/apk/debug/app-debug.apk`
+- profiles, links, admin_users and click_events have Row Level Security enabled.
+- Anonymous visitors can read active public profiles and links and record activity.
+- Authenticated users listed in admin_users can manage profiles and links and view analytics.
+- The dids-media bucket is public for profile-photo display; only assigned administrators can upload, update or delete its objects.
+- The administrator account is confirmed and assigned in admin_users.
+
+Never put a service-role key, database password or other secret in this repository.
+
+## Security follow-up
+
+Supabase security checks currently report that Leaked Password Protection is disabled. Enable it in the Supabase Dashboard under Authentication password/security settings. The database policies are enabled and duplicate permissive policies have been removed.
+
+The public website endpoint does not require a user JWT because it serves the public HTML page. Data access remains protected by Supabase Auth and Row Level Security.
+
+## Build
+
+Every push to main starts the Android build workflow. The published APK is copied to BWAYO-DIDS.apk. Local builds require JDK 17 and Gradle 8.9.
+
+## Source layout
+
+- index.html — website source
+- assets/backgrounds-strip.jpg — original photo strip
+- app/src/main/assets/index.html — Android bundled website
+- supabase/functions/bwayo-dids/index.ts — deployed public website function
+- supabase/migrations/ — recent database policy/performance migrations

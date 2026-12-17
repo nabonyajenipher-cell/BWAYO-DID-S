@@ -37,15 +37,3 @@ jobs:
           name: BWAYO-DIDS-APK
           path: publish/BWAYO-DIDS.apk
           retention-days: 30
-      - name: Publish APK in repository
-        run: |
-          cp publish/BWAYO-DIDS.apk BWAYO-DIDS.apk
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add BWAYO-DIDS.apk
-          if git diff --cached --quiet; then
-            echo "APK is already up to date."
-          else
-            git commit -m "Build and publish BWAYO DID'S APK"
-            git push
-          fi

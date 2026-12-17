@@ -26,6 +26,7 @@
 const SUPABASE_URL='https://jblgwbisdonkczbwvnya.supabase.co';
 const SUPABASE_KEY='sb_publishable_AthCByQrayUf0gv-5YX_rQ_NFnLLUen';
 const ADMIN_EMAIL='nabonyajenipher@gmail.com';
+const APP_URL='https://cdn.jsdelivr.net/gh/nabonyajenipher-cell/BWAYO-DID-S@main/index.html';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let profiles=[],adminUser=null,activeProfile=null;
 const $=id=>document.getElementById(id);
@@ -78,9 +79,9 @@ async function authAction(mode){
  if(password.length<8){msg.textContent='Password must be at least 8 characters.';return}
  msg.textContent=mode==='signup'?'Creating account…':'Signing in…';
  let result;
- if(mode==='signup')result=await db.auth.signUp({email,password});
+ if(mode==='signup')result=await db.auth.signUp({email,password,options:{emailRedirectTo:APP_URL}});
  else if(mode==='reset'){
-  const r=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+  const r=await db.auth.resetPasswordForEmail(email,{redirectTo:APP_URL});
   msg.textContent=r.error?r.error.message:'Password reset instructions have been sent if an account exists for this email.';return;
  } else result=await db.auth.signInWithPassword({email,password});
  if(result.error){msg.textContent=result.error.message;return}

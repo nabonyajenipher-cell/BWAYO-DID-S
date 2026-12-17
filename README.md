@@ -2,31 +2,34 @@
 
 A blue-and-white public profile and link directory, with an Android WebView wrapper.
 
+## Download the Android app
+
+**[Download BWAYO-DIDS.apk](https://github.com/nabonyajenipher-cell/BWAYO-DID-S/raw/refs/heads/main/BWAYO-DIDS.apk)**
+
+The APK is stored in this repository's main branch. On Android, download the file and open it to install. Android may ask you to allow installation from your browser or file manager.
+
 ## Included
 - Responsive public directory and profile search
 - Profile cards, categories, descriptions and optional photo URLs
 - Add, edit and delete profile interface
 - Link buttons and profile sharing
-- GitHub Pages deployment workflow
-- Android debug APK build workflow
+- Rotating photo backgrounds
+- Android APK build workflow
 
-## Current prototype limitations
-The first version stores profile data in the visitor's browser using localStorage. It does not yet synchronize profiles between visitors or devices. The admin prompt in this prototype is only a demonstration and is NOT secure authentication; the admin code is visible in the website source. Do not publish confidential data or rely on it to restrict access.
+## Important prototype limitations
+The first version stores profile data in each visitor's browser using localStorage. Profiles do not yet synchronize between visitors or devices. The admin prompt is only a demonstration and is NOT secure authentication; the admin code is visible in the website source. Do not publish confidential data or rely on it to restrict access.
 
 Before public production use, connect a server-side database (for example Supabase), enforce admin permissions with server-side authentication and row-level security, and move profile records out of localStorage.
 
-## Website
-After enabling GitHub Pages with **Build and deployment: GitHub Actions**, the site should be available at:
+## Website publishing
+The GitHub Pages workflow is configured, but GitHub Pages has not deployed successfully yet because the repository's Pages site is not enabled for Actions deployment. The site URL, once Pages is enabled and deployment succeeds, is:
+
 https://nabonyajenipher-cell.github.io/BWAYO-DID-S/
 
-## Android APK
-Every push to `main` starts the **Build BWAYO DID'S APK** workflow. When it succeeds:
-1. Open the repository's **Actions** tab.
-2. Open the latest successful **Build BWAYO DID'S APK** run.
-3. Download the `BWAYO-DIDS-APK` artifact ZIP.
-4. Extract it and install `app-debug.apk` on Android.
+## APK builds
+Every push to `main` starts the **Build BWAYO DID'S APK** workflow. The latest successful build is also copied into the repository as `BWAYO-DIDS.apk`.
 
-The Android app loads the hosted website, so an internet connection is required.
+The Android app loads the website, so an internet connection is required for the online directory.
 
 ## Build locally
 Requires JDK 17 and Gradle 8.9:

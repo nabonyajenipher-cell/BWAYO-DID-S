@@ -35,7 +35,7 @@ body{background:#f7f6fc;color:#211d3b;font-family:Inter,ui-sans-serif,system-ui,
 .profile p{font-size:13px;line-height:1.65;color:#77748f}
 .tags{color:#087f9d;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
 .link{background:#e8f7fb;color:#12647a;border:1px solid #d4edf4;border-radius:9px}
-.link:hover{background:#d8f1f7}.save-link{border:1px solid #ded8fb;background:#f4f1ff;color:#4b35c8;border-radius:9px;padding:7px 9px;font-size:12px;font-weight:800}.save-link.saved{background:#e8f7fb;color:#12647a;border-color:#d4edf4}
+.link:hover{background:#d8f1f7}
 .empty{background:#fff;border:1px dashed #c9c2e4;border-radius:16px}
 footer{color:#85819c;border-top:1px solid #e4e0f2}
 .modal{background:#100d25d9;backdrop-filter:blur(7px)}
@@ -326,10 +326,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">BWAYO DID'S<small>YOUR IDENTITY. YOUR LINKS.</small></div><nav class="nav"><button class="btn white" id="exploreBtn">Explore</button><button class="btn" style="background:#ffffff22;color:white" id="savedBtn">Saved links</button><button class="btn" style="background:#ffffff22;color:white" id="adminBtn">Admin</button></nav></header>
+<header class="top"><div class="brand">BWAYO DID'S<small>YOUR IDENTITY. YOUR LINKS.</small></div><nav class="nav"><button class="btn white" id="exploreBtn">Explore</button><button class="btn" style="background:#ffffff22;color:white" id="adminBtn">Admin</button></nav></header>
 <section class="hero"><h1>Everything about you, in one place.</h1><p>Discover people, businesses and creators. Open their links, download profile details or share a profile with one simple address.</p><div class="search"><input id="search" placeholder="Search names, categories or keywords…" autocomplete="off"><button class="btn blue" id="searchBtn">Search</button></div></section>
 <main class="wrap" id="directory"><div class="sectionhead"><h2>Discover profiles</h2><div class="row" style="flex:0 0 auto;align-items:center"><span class="muted" id="count">Loading profiles…</span><button class="btn ghost" id="refreshBtn" type="button">↻ Refresh</button></div></div><div id="cards" class="grid"><div class="empty">Connecting to the BWAYO DID'S online directory…</div></div></main>
-<section class="wrap" id="savedSection"><div class="sectionhead"><h2>Saved links</h2><span class="muted" id="savedCount">Saved in this browser</span></div><div id="savedCards" class="grid"></div></section>
 <section class="wrap hidden" id="admin"><div class="adminbar"><div><h2>Administrator dashboard</h2><span class="muted">Manage profiles, links and directory activity.</span></div><div class="row" style="flex:0 0 auto"><button class="btn blue" id="addProfile">+ Add profile</button><button class="btn ghost" id="backBtn">Directory</button></div></div><div id="adminStats" class="stats"></div><div class="sectionhead"><h2>Manage profiles</h2><div class="row" style="flex:0 1 430px"><input id="adminSearch" aria-label="Search profiles" placeholder="Search profiles…" style="width:100%;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:white"><span class="muted" id="adminCount"></span></div></div><div id="adminlist"></div><div class="sectionhead" style="margin-top:28px"><h2>Recent activity</h2><span class="muted">Latest link opens and profile downloads</span></div><div id="adminActivity" class="profile"><span class="muted">Loading activity…</span></div><button class="btn ghost" id="signoutBtn" style="margin-top:18px">Sign out</button></section>
 <div class="modal" id="authModal"><div class="panel"><div class="adminbar"><h2>Administrator sign in</h2><button class="btn ghost" data-close="authModal">Close</button></div><p class="muted">Private administrator access. Only the approved administrator account can open the dashboard. Enter the password you originally registered.</p><label class="field"><span>Email address</span><input id="authEmail" type="email" value="nabonyajenipher@gmail.com" readonly autocomplete="username"></label><label class="field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></label><div class="row"><button class="btn blue" id="signInBtn">Sign in</button></div><button class="btn ghost" id="resetBtn" style="margin-top:10px">Forgot password?</button><p id="authMessage" class="muted" aria-live="polite"></p></div></div>
 <div class="modal" id="editModal"><div class="panel"><div class="adminbar"><h2 id="formTitle">Add profile</h2><button class="btn ghost" data-close="editModal">Close</button></div><form id="profileForm"><input type="hidden" id="profileId"><label class="field"><span>Name / business name</span><input id="profileName" maxlength="70" required></label><label class="field"><span>Category</span><input id="profileCategory" maxlength="40" placeholder="Creator, Business, Music…"></label><label class="field"><span>Short description</span><textarea id="profileBio" maxlength="350"></textarea></label><label class="field"><span>Profile photo (optional)</span><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="small muted">JPG, PNG or WebP · maximum 5 MB</span></label><label class="field"><span>Links — one per line: Label | https://address</span><textarea id="profileLinks" placeholder="Website | https://example.com&#10;Instagram | https://instagram.com/username"></textarea></label><div class="checkrow"><label><input type="checkbox" id="profileFeatured"> Featured profile</label><label><input type="checkbox" id="profileSuspended"> Hide / suspend profile</label></div><div class="row"><button class="btn blue" id="saveProfileBtn" type="submit">Save profile</button><button class="btn ghost" type="button" data-close="editModal">Cancel</button></div><p id="saveMessage" class="muted" aria-live="polite"></p></form></div></div>
@@ -346,11 +345,6 @@ const APP_URL='https://jblgwbisdonkczbwvnya.supabase.co/functions/v1/bwayo-dids'
 const AUTH_REDIRECT_URL='https://raw.githack.com/nabonyajenipher-cell/BWAYO-DID-S/main/index.html';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let profiles=[],adminUser=null,activeProfile=null;
-const SAVED_KEY="bwayo_dids_saved_links_v1";
-function savedItems(){try{const a=JSON.parse(localStorage.getItem(SAVED_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function drawSaved(){const a=savedItems();$("savedCount").textContent=a.length+" saved in this browser";$("savedCards").innerHTML=a.length?a.map(x=>'<article class="profile"><div class="tags">'+esc(x.profile)+'</div><h3>'+esc(x.title)+'</h3><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(validUrl(x.url)||"#")+'">Open link ↗</a><button class="save-link saved" data-remove="'+esc(x.id)+'">Remove</button></div></article>').join(""):'<div class="empty">No saved links yet. Tap Save beside any link.</div>'}
-function enhanceLinks(root){root.querySelectorAll("a[data-link]").forEach(a=>{a.target="_blank";if(a.parentElement.querySelector('[data-save="'+a.dataset.link+'"]'))return;const b=document.createElement("button");b.type="button";b.className="save-link";b.dataset.save=a.dataset.link;b.textContent=savedItems().some(x=>x.id===a.dataset.link)?"Saved ✓":"Save";if(b.textContent==="Saved ✓")b.classList.add("saved");a.insertAdjacentElement("afterend",b)})}
-function toggleSaved(id){const p=profiles.find(x=>x.links.some(l=>l.id===id));const l=p&&p.links.find(x=>x.id===id);if(!p||!l)return;let a=savedItems();if(a.some(x=>x.id===id))a=a.filter(x=>x.id!==id);else a.unshift({id:l.id,title:l.title,url:l.url,profile:profileName(p)});try{localStorage.setItem(SAVED_KEY,JSON.stringify(a))}catch(e){alert("This browser could not save the link. Check storage settings.");return}renderDirectory();if(activeProfile)openDetails(activeProfile.id);drawSaved()}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validUrl=s=>{try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
@@ -375,7 +369,6 @@ function renderDirectory(){
  const list=profiles.filter(p=>!p.is_suspended&&(profileName(p)+' '+(p.category||'')+' '+(p.bio||'')).toLowerCase().includes(q));
  $('count').textContent=list.length+' profiles';
  $('cards').innerHTML=list.length?list.map(p=>'<article class="profile">'+avatar(p)+(p.is_featured?'<span class="badge">FEATURED</span>':'')+'<h3>'+esc(profileName(p))+'</h3><div class="tags">'+esc(p.category||'Profile')+'</div><p>'+esc(p.bio||'Discover this profile and its links.')+'</p><div class="links">'+p.links.filter(l=>l.is_active).slice(0,3).map(l=>'<a class="link" data-link="'+esc(l.id)+'" target="_self" rel="noopener noreferrer" href="'+esc(validUrl(l.url)||'#')+'">'+esc(l.title)+'</a>').join('')+'</div><button class="btn ghost" style="margin-top:14px;width:100%" data-view="'+esc(p.id)+'">View profile & share</button></article>').join(''):'<div class="empty">No profiles found. Try another search.</div>';
- enhanceLinks($('cards'));
 }
 async function renderAdmin(){
  if(!adminUser)return;
@@ -402,7 +395,7 @@ async function renderAdmin(){
  }).join('');
  $('adminActivity').innerHTML=eventRows||'<span class="muted">No activity recorded yet. Link opens and profile/QR downloads will appear here.</span>';
 }
-function showDirectory(){show('directory');hide('admin');show('savedSection');window.scrollTo(0,0)}
+function showDirectory(){show('directory');hide('admin');window.scrollTo(0,0)}
 async function adminAccess(){
  const {data:{session}}=await db.auth.getSession();
  if(location.hash.includes('type=recovery')||new URLSearchParams(location.search).has('code')){await loadProfiles(false);showPasswordResetForm();return}
@@ -502,7 +495,7 @@ function openDetails(id){
  activeProfile=p;
  const url=profileUrl(p);
  $('detailBody').innerHTML='<div class="profiledetail">'+avatar(p)+'<div><h2 style="margin:0">'+esc(profileName(p))+'</h2><span class="tags">'+esc(p.category||'Profile')+'</span></div></div><p>'+esc(p.bio||'')+'</p><div class="links">'+p.links.filter(l=>l.is_active).map(l=>'<a class="link" data-link="'+esc(l.id)+'" target="_self" rel="noopener noreferrer" href="'+esc(validUrl(l.url)||'#')+'">'+esc(l.title)+'</a>').join('')+'</div><p class="small muted">'+esc(url)+'</p>';
- enhanceLinks($('detailBody'));$('qrCanvas').innerHTML='';hide('qrBox');
+ $('qrCanvas').innerHTML='';hide('qrBox');
  if(window.QRCode){new QRCode($('qrCanvas'),{text:url,width:180,height:180});show('qrBox')}
  modal('detailModal',true);
 }
@@ -533,9 +526,6 @@ document.addEventListener('click',async e=>{
  const t=e.target.closest('button,a');if(!t)return;
  if(t.dataset.close){modal(t.dataset.close,false);return}
  if(t.id==='exploreBtn'||t.id==='backBtn'){showDirectory();return}
-  if(t.id==='savedBtn'){hide('directory');hide('admin');show('savedSection');drawSaved();window.scrollTo(0,0);return}
-  if(t.dataset.save){toggleSaved(t.dataset.save);return}
-  if(t.dataset.remove){localStorage.setItem(SAVED_KEY,JSON.stringify(savedItems().filter(x=>x.id!==t.dataset.remove)));drawSaved();renderDirectory();return}
  if(t.id==='refreshBtn'){const b=t;b.disabled=true;b.textContent='Refreshing…';await loadProfiles(!!adminUser);b.disabled=false;b.textContent='↻ Refresh';return}
  if(t.id==='adminBtn'){adminAccess();return}
  if(t.id==='addProfile'){openEditor();return}
@@ -565,7 +555,7 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')adminUser=nu
   const {data:row}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();
   if(row){adminUser=session.user;hide('directory');show('admin');await loadProfiles(true);return}
  }
- await loadProfiles(false);drawSaved();
+ await loadProfiles(false);
  const match=location.hash.match(/^#profile=(.+)$/);if(match){const id=decodeURIComponent(match[1]);setTimeout(()=>openDetails(id),300)}
 })();
 </script>

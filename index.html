@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="brand">BWAYO DID'S<small>YOUR IDENTITY. YOUR LINKS.</small></div><nav class="nav"><button class="btn white" id="exploreBtn">Explore</button><button class="btn" style="background:#ffffff22;color:white" id="adminBtn">Admin</button></nav></header>
 <section class="hero"><h1>Everything about you, in one place.</h1><p>Discover people, businesses and creators. Open their links, download profile details or share a profile with one simple address.</p><div class="search"><input id="search" placeholder="Search names, categories or keywords…" autocomplete="off"><button class="btn blue" id="searchBtn">Search</button></div></section>
-<main class="wrap" id="directory"><div class="sectionhead"><h2>Discover profiles</h2><span class="muted" id="count">Loading profiles…</span></div><div id="cards" class="grid"><div class="empty">Connecting to the BWAYO DID'S online directory…</div></div></main>
+<main class="wrap" id="directory"><div class="sectionhead"><h2>Discover profiles</h2><div class="row" style="flex:0 0 auto;align-items:center"><span class="muted" id="count">Loading profiles…</span><button class="btn ghost" id="refreshBtn" type="button">↻ Refresh</button></div></div><div id="cards" class="grid"><div class="empty">Connecting to the BWAYO DID'S online directory…</div></div></main>
 <section class="wrap hidden" id="admin"><div class="adminbar"><div><h2>Administrator dashboard</h2><span class="muted">Manage profiles, links and directory activity.</span></div><div class="row" style="flex:0 0 auto"><button class="btn blue" id="addProfile">+ Add profile</button><button class="btn ghost" id="backBtn">Directory</button></div></div><div id="adminStats" class="stats"></div><div class="sectionhead"><h2>Manage profiles</h2><span class="muted" id="adminCount"></span></div><div id="adminlist"></div><button class="btn ghost" id="signoutBtn">Sign out</button></section>
 <div class="modal" id="authModal"><div class="panel"><div class="adminbar"><h2>Secure administrator access</h2><button class="btn ghost" data-close="authModal">Close</button></div><p class="muted">Administrator account: <b>nabonyajenipher@gmail.com</b>. Create your account once, confirm your email if requested, then sign in.</p><label class="field"><span>Email address</span><input id="authEmail" type="email" value="nabonyajenipher@gmail.com" readonly></label><label class="field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label><div class="row"><button class="btn blue" id="signInBtn">Sign in</button><button class="btn ghost" id="signUpBtn">Create admin account</button></div><button class="btn ghost" id="resetBtn" style="margin-top:10px">Forgot password?</button><p id="authMessage" class="muted" aria-live="polite"></p></div></div>
 <div class="modal" id="editModal"><div class="panel"><div class="adminbar"><h2 id="formTitle">Add profile</h2><button class="btn ghost" data-close="editModal">Close</button></div><form id="profileForm"><input type="hidden" id="profileId"><label class="field"><span>Name / business name</span><input id="profileName" maxlength="70" required></label><label class="field"><span>Category</span><input id="profileCategory" maxlength="40" placeholder="Creator, Business, Music…"></label><label class="field"><span>Short description</span><textarea id="profileBio" maxlength="350"></textarea></label><label class="field"><span>Profile photo (optional)</span><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="small muted">JPG, PNG or WebP · maximum 5 MB</span></label><label class="field"><span>Links — one per line: Label | https://address</span><textarea id="profileLinks" placeholder="Website | https://example.com&#10;Instagram | https://instagram.com/username"></textarea></label><div class="checkrow"><label><input type="checkbox" id="profileFeatured"> Featured profile</label><label><input type="checkbox" id="profileSuspended"> Hide / suspend profile</label></div><div class="row"><button class="btn blue" id="saveProfileBtn" type="submit">Save profile</button><button class="btn ghost" type="button" data-close="editModal">Cancel</button></div><p id="saveMessage" class="muted" aria-live="polite"></p></form></div></div>
@@ -44,7 +44,7 @@ async function loadProfiles(admin=false){
  const q=db.from('profiles').select('*,links(*)').order('created_at',{ascending:false});
  const {data,error}=await q;
  if(error){$('cards').innerHTML='<div class="empty">Could not load the online directory: '+esc(error.message)+'</div>';return}
- profiles=(data||[]).map(p=>({...p,links:(p.links||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))}));
+ profiles=(data||[]).map(p=>({...p,links:(p.links||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))})).sort((a,b)=>Number(!!b.is_featured)-Number(!!a.is_featured));
  renderDirectory();
  if(admin)renderAdmin();
 }
@@ -171,6 +171,7 @@ document.addEventListener('click',async e=>{
  const t=e.target.closest('button,a');if(!t)return;
  if(t.dataset.close){modal(t.dataset.close,false);return}
  if(t.id==='exploreBtn'||t.id==='backBtn'){showDirectory();return}
+ if(t.id==='refreshBtn'){const b=t;b.disabled=true;b.textContent='Refreshing…';await loadProfiles(!!adminUser);b.disabled=false;b.textContent='↻ Refresh';return}
  if(t.id==='adminBtn'){adminAccess();return}
  if(t.id==='addProfile'){openEditor();return}
  if(t.id==='signoutBtn'){await db.auth.signOut();adminUser=null;showDirectory();return}
@@ -190,6 +191,7 @@ document.addEventListener('click',async e=>{
 $('profileForm').addEventListener('submit',saveProfile);
 $('search').addEventListener('input',renderDirectory);
 $('searchBtn').addEventListener('click',renderDirectory);
+$('refreshBtn').addEventListener('click',()=>{});
 $('year').textContent=new Date().getFullYear();
 db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')adminUser=null});
 (async()=>{

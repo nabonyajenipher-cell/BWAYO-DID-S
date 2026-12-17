@@ -154,12 +154,18 @@ async function shareActive(){
 function downloadDetails(){
  if(!activeProfile)return;
  const p=activeProfile,blob=new Blob([JSON.stringify({name:profileName(p),category:p.category,bio:p.bio,profile_url:profileUrl(p),links:p.links.map(l=>({title:l.title,url:l.url}))},null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=slugify(profileName(p))+'-bwayo-profile.json';a.click();URL.revokeObjectURL(a.href);
+ const name=slugify(profileName(p))+'-bwayo-profile.json';
+ if(window.AndroidBridge?.saveBase64File){
+  const reader=new FileReader();reader.onload=()=>window.AndroidBridge.saveBase64File(String(reader.result).split(',')[1],'application/json',name);reader.readAsDataURL(blob);return;
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);
 }
 function downloadQr(){
  const canvas=$('qrCanvas').querySelector('canvas');const img=$('qrCanvas').querySelector('img');
  const url=canvas?canvas.toDataURL('image/png'):img?.src;if(!url)return;
- const a=document.createElement('a');a.href=url;a.download=slugify(profileName(activeProfile||{}))+'-qr.png';a.click();
+ const name=slugify(profileName(activeProfile||{}))+'-qr.png';
+ if(window.AndroidBridge?.saveBase64File){window.AndroidBridge.saveBase64File(url.split(',')[1],'image/png',name);return}
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();
 }
 document.addEventListener('click',async e=>{
  const t=e.target.closest('button,a');if(!t)return;

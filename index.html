@@ -38,4 +38,25 @@ function details(id){const p=profiles.find(x=>x.id===id);if(!p)return;const url=
 async function shareProfile(url){try{if(navigator.share)await navigator.share({title:'BWAYO DID’S profile',url});else{await navigator.clipboard.writeText(url);alert('Profile link copied.')}}catch(e){}}
 document.getElementById('year').textContent=new Date().getFullYear();render();
 if(location.hash.startsWith('#profile=')){const id=decodeURIComponent(location.hash.slice(9));setTimeout(()=>details(id),250)}
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const bwayoDb = window.supabase.createClient(
+  'https://jblgwbisdonkczbwvnya.supabase.co',
+  'sb_publishable_AthCByQrayUf0gv-5YX_rQ_NFnLLUen'
+);
+bwayoDb.from('profiles').select('*,links(*)').eq('is_suspended',false)
+  .then(({data,error}) => {
+    if (error) { console.error('BWAYO DID’S online directory:',error.message); return; }
+    if (data) {
+      profiles = data.map(p => ({
+        id:p.id, name:p.display_name, category:p.category || '',
+        bio:p.bio || '', photo:p.avatar_url || '',
+        links:(p.links || []).filter(l=>l.is_active).map(l=>({id:l.id,label:l.title,url:l.url}))
+      }));
+      render();
+    }
+  });
+</script>
+
+</body></html>

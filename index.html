@@ -416,7 +416,7 @@ async function authAction(mode){
   msg.textContent='Updating password…';
   const updated=await db.auth.updateUser({password});
   if(updated.error){msg.textContent=updated.error.message;return}
-  await db.auth.signOut();
+  await db.auth.signOut({scope:'local'});
   $('authPassword').value='';$('authPassword').placeholder='Enter your password';
   $('signInBtn').dataset.mode='';$('signInBtn').textContent='Sign in';
   $('resetBtn').classList.remove('hidden');
@@ -431,9 +431,9 @@ async function authAction(mode){
  if(result.error){msg.textContent=result.error.message;return}
  if(mode==='signup'&&!result.data.session){msg.textContent='Account created. Check your email for a confirmation link, then return and sign in.';return}
  const user=result.data.user;
- if(user.email?.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();msg.textContent='This email is not authorized.';return}
+ if(user.email?.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut({scope:'local'});msg.textContent='This email is not authorized.';return}
  const {data:admin,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
- if(error||!admin){await db.auth.signOut();msg.textContent='Administrator access has not been assigned. If you just confirmed your email, sign out and sign in again. If this continues, contact the project owner.';return}
+ if(error||!admin){await db.auth.signOut({scope:'local'});msg.textContent='Administrator access has not been assigned. If you just confirmed your email, sign out and sign in again. If this continues, contact the project owner.';return}
  adminUser=user;modal('authModal',false);hide('directory');show('admin');await loadProfiles(true);
 }
 function showPasswordResetForm(){
@@ -530,7 +530,7 @@ document.addEventListener('click',async e=>{
  if(t.id==='refreshBtn'){const b=t;b.disabled=true;b.textContent='Refreshing…';await loadProfiles(!!adminUser);b.disabled=false;b.textContent='↻ Refresh';return}
  if(t.id==='adminBtn'){adminAccess();return}
  if(t.id==='addProfile'){openEditor();return}
- if(t.id==='signoutBtn'){await db.auth.signOut();adminUser=null;showDirectory();return}
+ if(t.id==='signoutBtn'){await db.auth.signOut({scope:'local'});adminUser=null;showDirectory();return}
  if(t.id==='signInBtn'){authAction(t.dataset.mode==='update'?'update':'signin');return}
  
  if(t.id==='resetBtn'){authAction('reset');return}

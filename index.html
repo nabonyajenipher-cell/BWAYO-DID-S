@@ -357,7 +357,7 @@ function modal(id,on=true){$(id).classList.toggle('show',on)}
 function slugify(s){return String(s||'profile').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'profile'}
 function profileUrl(p){return APP_URL+'#profile='+encodeURIComponent(p.id)}
 async function loadProfiles(admin=false){
- const q=db.from('profiles').select('id,display_name,name,slug,bio,avatar_url,photo,category,is_featured,is_suspended,created_at,links(id,profile_id,title,url,description,sort_order,is_active)').order('created_at',{ascending:false}).limit(100);
+ const q=db.from('profiles').select('id,display_name,slug,bio,avatar_url,category,is_featured,is_suspended,created_at,links(id,profile_id,title,url,description,sort_order,is_active)').order('created_at',{ascending:false}).limit(100);
  const {data,error}=await q;
  if(error){$('cards').innerHTML='<div class="empty">Could not load the online directory: '+esc(error.message)+'</div>';return}
  profiles=(data||[]).map(p=>({...p,links:(p.links||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))})).sort((a,b)=>Number(!!b.is_featured)-Number(!!a.is_featured));

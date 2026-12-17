@@ -49,6 +49,25 @@ footer{color:#85819c;border-top:1px solid #e4e0f2}
 .qr{box-shadow:0 8px 24px #21164a12}
 @media(max-width:600px){.top{padding:13px 15px}.brand{font-size:19px}.nav{gap:6px}.btn{padding:10px 12px}.hero{padding:55px 18px 48px;text-align:center}.hero h1{font-size:36px}.hero p{font-size:14px}.wrap{margin:28px auto;padding:0 15px}.grid{grid-template-columns:1fr}.profile{padding:19px}}
 
+
+/* User photo backgrounds — files belong in assets/background-1.jpg through background-7.jpg */
+body{position:relative;isolation:isolate;background:#17142d}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("assets/background-1.jpg");background-position:center;background-size:cover;background-repeat:no-repeat;animation:bwayoPhotoBackground 42s infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(15,12,36,.82),rgba(20,27,57,.68) 55%,rgba(7,47,65,.72))}
+.top,.hero,.wrap,footer{position:relative}
+.top{background:rgba(23,20,45,.86);backdrop-filter:blur(14px)}
+.hero{background:linear-gradient(115deg,rgba(23,20,45,.62),rgba(41,32,79,.58) 62%,rgba(23,71,91,.58));backdrop-filter:blur(2px)}
+.profile,.panel,.search,.empty,.stat,.adminActivity{background-color:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
+@keyframes bwayoPhotoBackground{
+0%,13%{background-image:url("assets/background-1.jpg")}
+14%,27%{background-image:url("assets/background-2.jpg")}
+28%,41%{background-image:url("assets/background-3.jpg")}
+42%,55%{background-image:url("assets/background-4.jpg")}
+56%,69%{background-image:url("assets/background-5.jpg")}
+70%,83%{background-image:url("assets/background-6.jpg")}
+84%,100%{background-image:url("assets/background-7.jpg")}
+}
+
 </style>
 </head>
 <body>

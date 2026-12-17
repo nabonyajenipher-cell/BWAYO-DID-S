@@ -477,7 +477,8 @@ async function saveProfile(e){
   if(oldId)saved=await db.from('profiles').update(payload).eq('id',oldId).select().single();
   else saved=await db.from('profiles').insert(payload).select().single();
   if(saved.error)throw saved.error;
-  const rawUrls=$('profileLinks').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);\n  const parsed=rawUrls.map(raw=>{const url=validUrl(raw);if(!url)throw new Error('Invalid URL: '+raw+' — use a complete https:// or http:// address.');let host='URL';try{host=new URL(url).hostname.replace(/^www\./,'')}catch{}return {title:host.slice(0,80),url}});
+  const rawUrls=$('profileLinks').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  const parsed=rawUrls.map(raw=>{const url=validUrl(raw);if(!url)throw new Error('Invalid URL: '+raw+' — use a complete https:// or http:// address.');let host='URL';try{host=new URL(url).hostname.replace(/^www\./,'')}catch{}return {title:host.slice(0,80),url}});
   if(oldId){const del=await db.from('links').delete().eq('profile_id',saved.data.id);if(del.error)throw del.error}
   if(parsed.length){const ins=await db.from('links').insert(parsed.map((l,i)=>({profile_id:saved.data.id,title:l.title||'Link',url:l.url,sort_order:i})));if(ins.error)throw ins.error}
   modal('editModal',false);await loadProfiles(true);

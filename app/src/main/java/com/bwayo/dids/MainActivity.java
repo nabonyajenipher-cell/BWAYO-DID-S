@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                String appUrl = "https://cdn.jsdelivr.net/gh/nabonyajenipher-cell/BWAYO-DID-S@main/index.html";
+                String appUrl = "https://nabonyajenipher-cell.github.io/BWAYO-DID-S/";
                 if (url != null && url.startsWith(appUrl)) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
             }
         });
         web.setBackgroundColor(Color.WHITE);
-        web.loadUrl("https://cdn.jsdelivr.net/gh/nabonyajenipher-cell/BWAYO-DID-S@main/index.html");
+        web.loadUrl("https://nabonyajenipher-cell.github.io/BWAYO-DID-S/");
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
     }

@@ -2,61 +2,197 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0756c9"><meta name="description" content="BWAYO DID'S — discover and share profiles and useful links.">
-<title>BWAYO DID'S</title>
+<meta name="theme-color" content="#0756c9">
+<meta name="description" content="BWAYO DID'S — discover, launch and share useful links and profiles.">
+<title>BWAYO DID'S | Your identity. Your links.</title>
 <style>
 :root{--blue:#0756c9;--deep:#073b8c;--pale:#edf5ff;--ink:#10213c;--muted:#64748b;--line:#dce7f5;--white:#fff;--shadow:0 12px 35px #12345a12}
-*{box-sizing:border-box}body{margin:0;background:#f5f8fd;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.top{background:linear-gradient(120deg,#0643a4,#0879ed);color:white;padding:18px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:21px;font-weight:900;letter-spacing:.4px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.85;letter-spacing:1.8px}.nav{display:flex;gap:9px}.btn{padding:10px 15px;border-radius:12px;font-weight:700}.btn.white{background:white;color:var(--blue)}.btn.blue{background:var(--blue);color:white}.btn.ghost{background:#eaf2ff;color:var(--deep)}.btn.red{background:#fff0f0;color:#b42318}.hero{background:linear-gradient(120deg,#e9f3ff,#fff);padding:48px 18px 38px;text-align:center}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px;color:#082f6b}.hero p{margin:0 auto 22px;max-width:570px;color:#52657e;line-height:1.6}.search{max-width:620px;margin:auto;display:flex;background:white;padding:6px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px 12px}.wrap{max-width:1100px;margin:28px auto;padding:0 18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.sectionhead h2{margin:0;font-size:22px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}.profile{background:white;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow)}.avatar{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#d9eaff,#a9ceff);display:grid;place-items:center;color:var(--deep);font-size:25px;font-weight:900;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.profile h3{margin:12px 0 4px}.profile p{color:var(--muted);line-height:1.5;min-height:42px;margin:0 0 12px}.tags{font-size:12px;color:var(--blue);font-weight:800;margin-bottom:12px}.links{display:flex;gap:7px;flex-wrap:wrap}.link{background:var(--pale);color:var(--deep);padding:8px 10px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700}.empty{padding:40px;text-align:center;border:1px dashed #b9cce5;border-radius:16px;color:var(--muted)}footer{text-align:center;color:#7b8ba1;padding:28px 16px;border-top:1px solid var(--line);margin-top:40px}.modal{position:fixed;inset:0;background:#061a35a8;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.panel{background:white;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 20px 60px #001b45aa}.panel h2{margin-top:0}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:750;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;outline-color:var(--blue)}.field textarea{min-height:75px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.adminbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}.hidden{display:none!important}.notice{background:#fff7df;color:#795500;padding:12px;border-radius:12px;font-size:13px;line-height:1.5;margin:12px 0}.profiledetail{display:flex;gap:14px;align-items:center;margin-bottom:18px}@media(max-width:520px){.top{padding:14px}.hero{padding:34px 16px}.sectionhead{align-items:flex-start;flex-direction:column}}
-</style></head>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fd;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,textarea{font:inherit}button{cursor:pointer;border:0}.top{background:linear-gradient(120deg,#0643a4,#0879ed);color:white;padding:18px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:21px;font-weight:900;letter-spacing:.4px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.85;letter-spacing:1.8px}.nav{display:flex;gap:9px}.btn{padding:10px 15px;border-radius:12px;font-weight:750}.btn.white{background:white;color:var(--blue)}.btn.blue{background:var(--blue);color:white}.btn.ghost{background:#eaf2ff;color:var(--deep)}.btn.red{background:#fff0f0;color:#b42318}.btn:disabled{opacity:.55;cursor:wait}.hero{background:linear-gradient(120deg,#e9f3ff,#fff);padding:48px 18px 38px;text-align:center}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px;color:#082f6b}.hero p{margin:0 auto 22px;max-width:570px;color:#52657e;line-height:1.6}.search{max-width:620px;margin:auto;display:flex;background:white;padding:6px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px 12px}.wrap{max-width:1100px;margin:28px auto;padding:0 18px}.sectionhead,.adminbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.sectionhead h2,.adminbar h2{margin:0;font-size:22px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}.profile{background:white;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow)}.avatar{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#d9eaff,#a9ceff);display:grid;place-items:center;color:var(--deep);font-size:25px;font-weight:900;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.profile h3{margin:12px 0 4px}.profile p{color:var(--muted);line-height:1.5;min-height:42px;margin:0 0 12px;overflow-wrap:anywhere}.tags{font-size:12px;color:var(--blue);font-weight:800;margin-bottom:12px}.links{display:flex;gap:7px;flex-wrap:wrap}.link{background:var(--pale);color:var(--deep);padding:8px 10px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;overflow-wrap:anywhere}.empty{padding:40px;text-align:center;border:1px dashed #b9cce5;border-radius:16px;color:var(--muted)}footer{text-align:center;color:#7b8ba1;padding:28px 16px;border-top:1px solid var(--line);margin-top:40px}.modal{position:fixed;inset:0;background:#061a35a8;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.panel{background:white;width:min(650px,100%);max-height:92vh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 20px 60px #001b45aa}.panel h2{margin-top:0}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:750;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;outline-color:var(--blue)}.field textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.notice{background:#fff7df;color:#795500;padding:12px;border-radius:12px;font-size:13px;line-height:1.5;margin:12px 0}.hidden{display:none!important}.profiledetail{display:flex;gap:14px;align-items:center;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:15px 0}.stat{background:#f2f7ff;border:1px solid var(--line);padding:14px;border-radius:14px}.stat b{display:block;font-size:23px;color:var(--deep)}.checkrow{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.checkrow label{display:flex;align-items:center;gap:7px;font-size:14px}.badge{display:inline-block;background:#e8f1ff;color:#0643a4;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:800}.qr{display:grid;place-items:center;background:white;padding:12px;border:1px solid var(--line);border-radius:14px;width:max-content;margin:14px 0}.small{font-size:12px}@media(max-width:520px){.top{padding:14px}.hero{padding:34px 16px}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
 <body>
-<header class="top"><div class="brand">BWAYO DID'S<small>YOUR IDENTITY. YOUR LINKS.</small></div><nav class="nav"><button class="btn white" onclick="showDirectory()">Explore</button><button class="btn" style="background:#ffffff22;color:white" onclick="openAdmin()">Admin</button></nav></header>
-<section class="hero"><h1>Everything about you, in one place.</h1><p>Discover people, businesses and creators. Open their links or share a profile with one simple address.</p><div class="search"><input id="search" placeholder="Search names, categories or keywords…" oninput="render()"><button class="btn blue" onclick="render()">Search</button></div></section>
-<main class="wrap" id="directory"><div class="sectionhead"><h2>Discover profiles</h2><span class="muted" id="count"></span></div><div id="cards" class="grid"></div></main>
-<section class="wrap hidden" id="admin"><div class="adminbar"><div><h2 style="margin:0">Admin dashboard</h2><span class="muted">Manage the profiles shown in this browser.</span></div><button class="btn ghost" onclick="showDirectory()">Back to directory</button></div><div class="notice">Prototype mode: changes are saved only in this browser. Admin access and profile data are not yet protected by a server. Do not enter private or sensitive information until secure authentication and database storage are connected.</div><button class="btn blue" onclick="editProfile()">+ Add profile</button><div id="adminlist" style="margin-top:16px"></div></section>
-<div class="modal" id="modal"><div class="panel"><div class="adminbar"><h2 id="formtitle">Add profile</h2><button class="btn ghost" onclick="closeModal()">Close</button></div><form id="profileform"><input type="hidden" id="pid"><label class="field"><span>Full name / business name</span><input id="pname" required maxlength="70"></label><label class="field"><span>Category</span><input id="pcat" placeholder="Creator, Business, Music…" maxlength="40"></label><label class="field"><span>Short description</span><textarea id="pbio" maxlength="220"></textarea></label><label class="field"><span>Photo URL (optional)</span><input id="pphoto" type="url" placeholder="https://…"></label><label class="field"><span>Links (one per line: Label | https://address)</span><textarea id="plinks" placeholder="Website | https://example.com&#10;Instagram | https://instagram.com/username"></textarea></label><div class="row"><button class="btn blue" type="submit">Save profile</button><button class="btn ghost" type="button" onclick="closeModal()">Cancel</button></div></form></div></div>
-<div class="modal" id="detail"><div class="panel"><div class="adminbar"><h2>Profile</h2><button class="btn ghost" onclick="document.getElementById('detail').classList.remove('show')">Close</button></div><div id="detailbody"></div></div></div>
+<header class="top"><div class="brand">BWAYO DID'S<small>YOUR IDENTITY. YOUR LINKS.</small></div><nav class="nav"><button class="btn white" id="exploreBtn">Explore</button><button class="btn" style="background:#ffffff22;color:white" id="adminBtn">Admin</button></nav></header>
+<section class="hero"><h1>Everything about you, in one place.</h1><p>Discover people, businesses and creators. Open their links, download profile details or share a profile with one simple address.</p><div class="search"><input id="search" placeholder="Search names, categories or keywords…" autocomplete="off"><button class="btn blue" id="searchBtn">Search</button></div></section>
+<main class="wrap" id="directory"><div class="sectionhead"><h2>Discover profiles</h2><span class="muted" id="count">Loading profiles…</span></div><div id="cards" class="grid"><div class="empty">Connecting to the BWAYO DID'S online directory…</div></div></main>
+<section class="wrap hidden" id="admin"><div class="adminbar"><div><h2>Administrator dashboard</h2><span class="muted">Manage profiles, links and directory activity.</span></div><div class="row" style="flex:0 0 auto"><button class="btn blue" id="addProfile">+ Add profile</button><button class="btn ghost" id="backBtn">Directory</button></div></div><div id="adminStats" class="stats"></div><div class="sectionhead"><h2>Manage profiles</h2><span class="muted" id="adminCount"></span></div><div id="adminlist"></div><button class="btn ghost" id="signoutBtn">Sign out</button></section>
+<div class="modal" id="authModal"><div class="panel"><div class="adminbar"><h2>Secure administrator access</h2><button class="btn ghost" data-close="authModal">Close</button></div><p class="muted">Administrator account: <b>nabonyajenipher@gmail.com</b>. Create your account once, confirm your email if requested, then sign in.</p><label class="field"><span>Email address</span><input id="authEmail" type="email" value="nabonyajenipher@gmail.com" readonly></label><label class="field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label><div class="row"><button class="btn blue" id="signInBtn">Sign in</button><button class="btn ghost" id="signUpBtn">Create admin account</button></div><button class="btn ghost" id="resetBtn" style="margin-top:10px">Forgot password?</button><p id="authMessage" class="muted" aria-live="polite"></p></div></div>
+<div class="modal" id="editModal"><div class="panel"><div class="adminbar"><h2 id="formTitle">Add profile</h2><button class="btn ghost" data-close="editModal">Close</button></div><form id="profileForm"><input type="hidden" id="profileId"><label class="field"><span>Name / business name</span><input id="profileName" maxlength="70" required></label><label class="field"><span>Category</span><input id="profileCategory" maxlength="40" placeholder="Creator, Business, Music…"></label><label class="field"><span>Short description</span><textarea id="profileBio" maxlength="350"></textarea></label><label class="field"><span>Profile photo (optional)</span><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="small muted">JPG, PNG or WebP · maximum 5 MB</span></label><label class="field"><span>Links — one per line: Label | https://address</span><textarea id="profileLinks" placeholder="Website | https://example.com&#10;Instagram | https://instagram.com/username"></textarea></label><div class="checkrow"><label><input type="checkbox" id="profileFeatured"> Featured profile</label><label><input type="checkbox" id="profileSuspended"> Hide / suspend profile</label></div><div class="row"><button class="btn blue" id="saveProfileBtn" type="submit">Save profile</button><button class="btn ghost" type="button" data-close="editModal">Cancel</button></div><p id="saveMessage" class="muted" aria-live="polite"></p></form></div></div>
+<div class="modal" id="detailModal"><div class="panel"><div class="adminbar"><h2>Profile details</h2><button class="btn ghost" data-close="detailModal">Close</button></div><div id="detailBody"></div><div id="qrBox" class="hidden"><div class="qr" id="qrCanvas"></div><button class="btn ghost" id="downloadQr">Download QR code</button></div><button class="btn blue" id="shareProfileBtn">Share profile</button> <button class="btn ghost" id="downloadProfileBtn">Download profile details</button></div></div>
 <footer>© <span id="year"></span> BWAYO DID'S · Made to connect people and ideas.</footer>
-<script>
-const KEY='bwayo_dids_profiles_v1';
-const starter=[{id:'welcome',name:'BWAYO DID’S',category:'Community',bio:'Welcome to BWAYO DID’S. Add your own profile and share your important links.',photo:'',links:[{label:'Project repository',url:'https://github.com/nabonyajenipher-cell/BWAYO-DID-S'}]}];
-let profiles=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:starter.slice()}catch{return starter.slice()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(profiles))}
-function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function validUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
-function initials(n){return safe((n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}
-function avatar(p){return p.photo&&validUrl(p.photo)?'<div class="avatar"><img src="'+safe(validUrl(p.photo))+'" alt=""></div>':'<div class="avatar">'+initials(p.name)+'</div>'}
-function render(){const q=(document.getElementById('search')?.value||'').toLowerCase();const list=profiles.filter(p=>(p.name+' '+p.category+' '+p.bio).toLowerCase().includes(q));document.getElementById('count').textContent=list.length+' profiles';document.getElementById('cards').innerHTML=list.length?list.map(p=>'<article class="profile">'+avatar(p)+'<h3>'+safe(p.name)+'</h3><div class="tags">'+safe(p.category||'Profile')+'</div><p>'+safe(p.bio||'Discover this profile and its links.')+'</p><div class="links">'+(p.links||[]).slice(0,3).map(l=>'<a class="link" target="_blank" rel="noopener" href="'+safe(validUrl(l.url)||'#')+'">'+safe(l.label)+'</a>').join('')+'</div><button class="btn ghost" style="margin-top:14px;width:100%" onclick="details(\''+safe(p.id)+'\')">View profile & share</button></article>').join(''):'<div class="empty">No profiles found. Try another search.</div>'}
-function showDirectory(){document.getElementById('directory').classList.remove('hidden');document.getElementById('admin').classList.add('hidden');window.scrollTo(0,0)}
-function openAdmin(){const pass=prompt('Enter demo admin passcode');if(pass!=='2468'){if(pass!==null)alert('Incorrect passcode.');return}document.getElementById('directory').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');adminRender();window.scrollTo(0,0)}
-function adminRender(){document.getElementById('adminlist').innerHTML=profiles.map(p=>'<div class="profile" style="margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>'+safe(p.name)+'</b><div class="row" style="flex:0 0 auto"><button class="btn ghost" onclick="editProfile(\''+safe(p.id)+'\')">Edit</button><button class="btn red" onclick="removeProfile(\''+safe(p.id)+'\')">Delete</button></div></div>').join('')}
-function editProfile(id){const p=profiles.find(x=>x.id===id)||{id:'',name:'',category:'',bio:'',photo:'',links:[]};document.getElementById('formtitle').textContent=id?'Edit profile':'Add profile';document.getElementById('pid').value=p.id;document.getElementById('pname').value=p.name;document.getElementById('pcat').value=p.category||'';document.getElementById('pbio').value=p.bio||'';document.getElementById('pphoto').value=p.photo||'';document.getElementById('plinks').value=(p.links||[]).map(l=>l.label+' | '+l.url).join('\n');document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-document.getElementById('profileform').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('pid').value||('p'+Date.now());const links=document.getElementById('plinks').value.split('\n').map(line=>{const a=line.split('|');return {label:(a[0]||'Link').trim().slice(0,35),url:validUrl((a[1]||'').trim())}}).filter(x=>x.url);const p={id,name:document.getElementById('pname').value.trim(),category:document.getElementById('pcat').value.trim(),bio:document.getElementById('pbio').value.trim(),photo:validUrl(document.getElementById('pphoto').value.trim())||'',links};const i=profiles.findIndex(x=>x.id===id);if(i>=0)profiles[i]=p;else profiles.unshift(p);save();closeModal();adminRender();render()});
-function removeProfile(id){if(confirm('Delete this profile?')){profiles=profiles.filter(p=>p.id!==id);save();adminRender();render()}}
-function details(id){const p=profiles.find(x=>x.id===id);if(!p)return;const url=location.href.split('#')[0]+'#profile='+encodeURIComponent(id);document.getElementById('detailbody').innerHTML='<div class="profiledetail">'+avatar(p)+'<div><h2 style="margin:0">'+safe(p.name)+'</h2><span class="tags">'+safe(p.category)+'</span></div></div><p>'+safe(p.bio)+'</p><div class="links">'+(p.links||[]).map(l=>'<a class="link" target="_blank" rel="noopener" href="'+safe(validUrl(l.url)||'#')+'">'+safe(l.label)+'</a>').join('')+'</div><button class="btn blue" style="margin-top:18px" onclick="shareProfile(\''+safe(url)+'\')">Share profile link</button>';document.getElementById('detail').classList.add('show')}
-async function shareProfile(url){try{if(navigator.share)await navigator.share({title:'BWAYO DID’S profile',url});else{await navigator.clipboard.writeText(url);alert('Profile link copied.')}}catch(e){}}
-document.getElementById('year').textContent=new Date().getFullYear();render();
-if(location.hash.startsWith('#profile=')){const id=decodeURIComponent(location.hash.slice(9));setTimeout(()=>details(id),250)}
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
-const bwayoDb = window.supabase.createClient(
-  'https://jblgwbisdonkczbwvnya.supabase.co',
-  'sb_publishable_AthCByQrayUf0gv-5YX_rQ_NFnLLUen'
-);
-bwayoDb.from('profiles').select('*,links(*)').eq('is_suspended',false)
-  .then(({data,error}) => {
-    if (error) { console.error('BWAYO DID’S online directory:',error.message); return; }
-    if (data) {
-      profiles = data.map(p => ({
-        id:p.id, name:p.display_name, category:p.category || '',
-        bio:p.bio || '', photo:p.avatar_url || '',
-        links:(p.links || []).filter(l=>l.is_active).map(l=>({id:l.id,label:l.title,url:l.url}))
-      }));
-      render();
-    }
-  });
+'use strict';
+const SUPABASE_URL='https://jblgwbisdonkczbwvnya.supabase.co';
+const SUPABASE_KEY='sb_publishable_AthCByQrayUf0gv-5YX_rQ_NFnLLUen';
+const ADMIN_EMAIL='nabonyajenipher@gmail.com';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let profiles=[],adminUser=null,activeProfile=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const validUrl=s=>{try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+const avatar=p=>p.avatar_url||p.photo?'<div class="avatar"><img src="'+esc(p.avatar_url||p.photo)+'" alt=""></div>':'<div class="avatar">'+esc(initials(p.display_name||p.name))+'</div>';
+const profileName=p=>p.display_name||p.name||'Unnamed';
+function show(id){$(id).classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function modal(id,on=true){$(id).classList.toggle('show',on)}
+function slugify(s){return String(s||'profile').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'profile'}
+function profileUrl(p){return location.href.split('#')[0]+'#profile='+encodeURIComponent(p.id)}
+async function loadProfiles(admin=false){
+ const q=db.from('profiles').select('*,links(*)').order('created_at',{ascending:false});
+ const {data,error}=await q;
+ if(error){$('cards').innerHTML='<div class="empty">Could not load the online directory: '+esc(error.message)+'</div>';return}
+ profiles=(data||[]).map(p=>({...p,links:(p.links||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))}));
+ renderDirectory();
+ if(admin)renderAdmin();
+}
+function renderDirectory(){
+ const q=$('search').value.trim().toLowerCase();
+ const list=profiles.filter(p=>!p.is_suspended&&(profileName(p)+' '+(p.category||'')+' '+(p.bio||'')).toLowerCase().includes(q));
+ $('count').textContent=list.length+' profiles';
+ $('cards').innerHTML=list.length?list.map(p=>'<article class="profile">'+avatar(p)+(p.is_featured?'<span class="badge">FEATURED</span>':'')+'<h3>'+esc(profileName(p))+'</h3><div class="tags">'+esc(p.category||'Profile')+'</div><p>'+esc(p.bio||'Discover this profile and its links.')+'</p><div class="links">'+p.links.filter(l=>l.is_active).slice(0,3).map(l=>'<a class="link" data-link="'+esc(l.id)+'" target="_blank" rel="noopener noreferrer" href="'+esc(validUrl(l.url)||'#')+'">'+esc(l.title)+'</a>').join('')+'</div><button class="btn ghost" style="margin-top:14px;width:100%" data-view="'+esc(p.id)+'">View profile & share</button></article>').join(''):'<div class="empty">No profiles found. Try another search.</div>';
+}
+async function renderAdmin(){
+ if(!adminUser)return;
+ const visible=profiles;
+ $('adminCount').textContent=visible.length+' total';
+ const [{count:clicks},{count:pubs}]=await Promise.all([
+  db.from('click_events').select('*',{count:'exact',head:true}),
+  db.from('profiles').select('*',{count:'exact',head:true}).eq('is_suspended',false)
+ ]);
+ $('adminStats').innerHTML='<div class="stat"><b>'+visible.length+'</b><span class="muted">Total profiles</span></div><div class="stat"><b>'+(pubs??0)+'</b><span class="muted">Public profiles</span></div><div class="stat"><b>'+(clicks??0)+'</b><span class="muted">Link clicks tracked</span></div>';
+ $('adminlist').innerHTML=visible.length?visible.map(p=>'<div class="profile" style="margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'+avatar(p)+'<div style="flex:1;min-width:130px"><b>'+esc(profileName(p))+'</b><div class="small muted">'+esc(p.category||'Profile')+' · '+(p.is_suspended?'Suspended':'Public')+(p.is_featured?' · Featured':'')+'</div></div><div class="row" style="flex:0 0 auto"><button class="btn ghost" data-edit="'+esc(p.id)+'">Edit</button><button class="btn red" data-delete="'+esc(p.id)+'">Delete</button></div></div>').join(''):'<div class="empty">No profiles yet. Add your first profile.</div>';
+}
+function showDirectory(){show('directory');hide('admin');window.scrollTo(0,0)}
+async function adminAccess(){
+ const {data:{session}}=await db.auth.getSession();
+ if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL){
+  const {data:row}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(row){adminUser=session.user;hide('directory');show('admin');await loadProfiles(true);return}
+ }
+ modal('authModal',true);
+}
+async function authAction(mode){
+ const email=ADMIN_EMAIL,password=$('authPassword').value,msg=$('authMessage');
+ if(password.length<8){msg.textContent='Password must be at least 8 characters.';return}
+ msg.textContent=mode==='signup'?'Creating account…':'Signing in…';
+ let result;
+ if(mode==='signup')result=await db.auth.signUp({email,password});
+ else if(mode==='reset'){
+  const r=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+  msg.textContent=r.error?r.error.message:'Password reset instructions have been sent if an account exists for this email.';return;
+ } else result=await db.auth.signInWithPassword({email,password});
+ if(result.error){msg.textContent=result.error.message;return}
+ if(mode==='signup'&&!result.data.session){msg.textContent='Account created. Check your email for a confirmation link, then return and sign in.';return}
+ const user=result.data.user;
+ if(user.email?.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();msg.textContent='This email is not authorized.';return}
+ const {data:admin,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(error||!admin){await db.auth.signOut();msg.textContent='Administrator access has not been assigned. If you just confirmed your email, sign out and sign in again. If this continues, contact the project owner.';return}
+ adminUser=user;modal('authModal',false);hide('directory');show('admin');await loadProfiles(true);
+}
+function openEditor(id=null){
+ const p=id?profiles.find(x=>x.id===id):null;
+ $('formTitle').textContent=p?'Edit profile':'Add profile';
+ $('profileId').value=p?.id||'';$('profileName').value=profileName(p||{});
+ $('profileCategory').value=p?.category||'';$('profileBio').value=p?.bio||'';
+ $('profileLinks').value=(p?.links||[]).map(l=>l.title+' | '+l.url).join('\n');
+ $('profileFeatured').checked=!!p?.is_featured;$('profileSuspended').checked=!!p?.is_suspended;
+ $('profilePhoto').value='';$('saveMessage').textContent='';modal('editModal',true);
+}
+async function uploadPhoto(file){
+ if(!file)return null;
+ if(file.size>5*1024*1024)throw new Error('Photo must be 5 MB or smaller.');
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose a JPG, PNG or WebP image.');
+ const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+ const path='avatars/'+crypto.randomUUID()+'.'+ext;
+ const {error}=await db.storage.from('dids-media').upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw error;
+ return db.storage.from('dids-media').getPublicUrl(path).data.publicUrl;
+}
+async function saveProfile(e){
+ e.preventDefault();if(!adminUser)return;
+ const btn=$('saveProfileBtn'),msg=$('saveMessage');btn.disabled=true;msg.textContent='Saving profile online…';
+ try{
+  const oldId=$('profileId').value,old=profiles.find(p=>p.id===oldId);
+  let photo=old?.avatar_url||null;
+  const file=$('profilePhoto').files[0];if(file)photo=await uploadPhoto(file);
+  const name=$('profileName').value.trim();
+  const payload={display_name:name,slug:old?.slug||slugify(name)+'-'+crypto.randomUUID().slice(0,6),category:$('profileCategory').value.trim(),bio:$('profileBio').value.trim(),avatar_url:photo,is_featured:$('profileFeatured').checked,is_suspended:$('profileSuspended').checked,updated_at:new Date().toISOString()};
+  let saved;
+  if(oldId)saved=await db.from('profiles').update(payload).eq('id',oldId).select().single();
+  else saved=await db.from('profiles').insert(payload).select().single();
+  if(saved.error)throw saved.error;
+  const parsed=$('profileLinks').value.split('\n').map(line=>{const a=line.split('|');return {title:(a[0]||'Link').trim().slice(0,80),url:validUrl((a.slice(1).join('|')||'').trim())}}).filter(x=>x.url);
+  if(oldId){const del=await db.from('links').delete().eq('profile_id',saved.data.id);if(del.error)throw del.error}
+  if(parsed.length){const ins=await db.from('links').insert(parsed.map((l,i)=>({profile_id:saved.data.id,title:l.title||'Link',url:l.url,sort_order:i})));if(ins.error)throw ins.error}
+  modal('editModal',false);await loadProfiles(true);
+ }catch(err){msg.textContent='Save failed: '+(err.message||String(err))}
+ finally{btn.disabled=false}
+}
+async function deleteProfile(id){
+ const p=profiles.find(x=>x.id===id);if(!p||!confirm('Delete '+profileName(p)+' and all its links?'))return;
+ const {error}=await db.from('profiles').delete().eq('id',id);
+ if(error){alert('Delete failed: '+error.message);return}
+ await loadProfiles(true);
+}
+function openDetails(id){
+ const p=profiles.find(x=>x.id===id);if(!p||p.is_suspended)return;
+ activeProfile=p;
+ const url=profileUrl(p);
+ $('detailBody').innerHTML='<div class="profiledetail">'+avatar(p)+'<div><h2 style="margin:0">'+esc(profileName(p))+'</h2><span class="tags">'+esc(p.category||'Profile')+'</span></div></div><p>'+esc(p.bio||'')+'</p><div class="links">'+p.links.filter(l=>l.is_active).map(l=>'<a class="link" data-link="'+esc(l.id)+'" target="_blank" rel="noopener noreferrer" href="'+esc(validUrl(l.url)||'#')+'">'+esc(l.title)+'</a>').join('')+'</div><p class="small muted">'+esc(url)+'</p>';
+ $('qrCanvas').innerHTML='';hide('qrBox');
+ if(window.QRCode){new QRCode($('qrCanvas'),{text:url,width:180,height:180});show('qrBox')}
+ modal('detailModal',true);
+}
+async function shareActive(){
+ if(!activeProfile)return;const url=profileUrl(activeProfile);
+ try{if(navigator.share)await navigator.share({title:profileName(activeProfile)+' | BWAYO DID’S',text:'Open this BWAYO DID’S profile',url});else{await navigator.clipboard.writeText(url);alert('Profile link copied.')}}
+ catch(e){if(e.name!=='AbortError')alert('Could not share automatically. Copy this link: '+url)}
+}
+function downloadDetails(){
+ if(!activeProfile)return;
+ const p=activeProfile,blob=new Blob([JSON.stringify({name:profileName(p),category:p.category,bio:p.bio,profile_url:profileUrl(p),links:p.links.map(l=>({title:l.title,url:l.url}))},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=slugify(profileName(p))+'-bwayo-profile.json';a.click();URL.revokeObjectURL(a.href);
+}
+function downloadQr(){
+ const canvas=$('qrCanvas').querySelector('canvas');const img=$('qrCanvas').querySelector('img');
+ const url=canvas?canvas.toDataURL('image/png'):img?.src;if(!url)return;
+ const a=document.createElement('a');a.href=url;a.download=slugify(profileName(activeProfile||{}))+'-qr.png';a.click();
+}
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.close){modal(t.dataset.close,false);return}
+ if(t.id==='exploreBtn'||t.id==='backBtn'){showDirectory();return}
+ if(t.id==='adminBtn'){adminAccess();return}
+ if(t.id==='addProfile'){openEditor();return}
+ if(t.id==='signoutBtn'){await db.auth.signOut();adminUser=null;showDirectory();return}
+ if(t.id==='signInBtn'){authAction('signin');return}
+ if(t.id==='signUpBtn'){authAction('signup');return}
+ if(t.id==='resetBtn'){authAction('reset');return}
+ if(t.id==='shareProfileBtn'){shareActive();return}
+ if(t.id==='downloadProfileBtn'){downloadDetails();return}
+ if(t.id==='downloadQr'){downloadQr();return}
+ if(t.dataset.view){openDetails(t.dataset.view);return}
+ if(t.dataset.edit){openEditor(t.dataset.edit);return}
+ if(t.dataset.delete){deleteProfile(t.dataset.delete);return}
+ if(t.dataset.link){
+  db.from('click_events').insert({link_id:t.dataset.link}).then(({error})=>{if(error)console.warn('Click count not recorded:',error.message)});
+ }
+});
+$('profileForm').addEventListener('submit',saveProfile);
+$('search').addEventListener('input',renderDirectory);
+$('searchBtn').addEventListener('click',renderDirectory);
+$('year').textContent=new Date().getFullYear();
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')adminUser=null});
+(async()=>{
+ const {data:{session}}=await db.auth.getSession();
+ if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL){
+  const {data:row}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(row){adminUser=session.user;hide('directory');show('admin');await loadProfiles(true);return}
+ }
+ await loadProfiles(false);
+ const match=location.hash.match(/^#profile=(.+)$/);if(match){const id=decodeURIComponent(match[1]);setTimeout(()=>openDetails(id),300)}
+})();
 </script>
-
 </body></html>

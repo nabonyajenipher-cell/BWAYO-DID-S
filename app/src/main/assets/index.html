@@ -450,7 +450,7 @@ function openEditor(id=null){
  $('formTitle').textContent=p?'Edit profile':'Add profile';
  $('profileId').value=p?.id||'';$('profileName').value=profileName(p||{});
  $('profileCategory').value=p?.category||'';$('profileBio').value=p?.bio||'';
- $('profileLinks').value=(p?.links||[]).map(l=>l.title+' | '+l.url).join('\n');
+ $('profileLinks').value=(p?.links||[]).map(l=>l.url).join('\n');
  $('profileFeatured').checked=!!p?.is_featured;$('profileSuspended').checked=!!p?.is_suspended;
  $('profilePhoto').value='';$('saveMessage').textContent='';modal('editModal',true);
 }

@@ -30,8 +30,8 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(Color.rgb(7,86,201));
-        getWindow().setNavigationBarColor(Color.rgb(7,59,140));
+        getWindow().setStatusBarColor(Color.rgb(16,27,45));
+        getWindow().setNavigationBarColor(Color.rgb(11,117,109));
         FrameLayout root = new FrameLayout(this);
         web = new WebView(this);
         WebSettings settings = web.getSettings();
@@ -39,12 +39,12 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
-        settings.setAllowFileAccess(false);
+        settings.setAllowFileAccess(true);
         web.addJavascriptInterface(new DownloadBridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                String appUrl = "https://raw.githack.com/nabonyajenipher-cell/BWAYO-DID-S/main/index.html";
+                String appUrl = "file:///android_asset/index.html";
                 if (url != null && url.startsWith(appUrl)) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
             }
         });
         web.setBackgroundColor(Color.WHITE);
-        web.loadUrl("https://raw.githack.com/nabonyajenipher-cell/BWAYO-DID-S/main/index.html");
+        web.loadUrl("file:///android_asset/index.html");
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
     }

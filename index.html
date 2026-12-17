@@ -398,6 +398,7 @@ async function renderAdmin(){
 function showDirectory(){show('directory');hide('admin');window.scrollTo(0,0)}
 async function adminAccess(){
  const {data:{session}}=await db.auth.getSession();
+ if(location.hash.includes('type=recovery')||new URLSearchParams(location.search).has('code')){await loadProfiles(false);showPasswordResetForm();return}
  if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL){
   const {data:row}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();
   if(row){adminUser=session.user;hide('directory');show('admin');await loadProfiles(true);return}
@@ -406,14 +407,27 @@ async function adminAccess(){
 }
 async function authAction(mode){
  const email=ADMIN_EMAIL,password=$('authPassword').value,msg=$('authMessage');
- if(password.length<12){msg.textContent='Use your password (at least 12 characters).';return}
+ if(mode==='reset'){
+  const r=await db.auth.resetPasswordForEmail(email,{redirectTo:AUTH_REDIRECT_URL});
+  msg.textContent=r.error?r.error.message:'Password reset instructions have been sent if an account exists for this email.';return;
+ }
+ if(mode==='update'){
+  if(password.length<12){msg.textContent='Choose a new password with at least 12 characters.';return}
+  msg.textContent='Updating password…';
+  const updated=await db.auth.updateUser({password});
+  if(updated.error){msg.textContent=updated.error.message;return}
+  await db.auth.signOut();
+  $('authPassword').value='';$('authPassword').placeholder='Enter your password';
+  $('signInBtn').dataset.mode='';$('signInBtn').textContent='Sign in';
+  $('resetBtn').classList.remove('hidden');
+  msg.textContent='Password updated. Sign in with your new password.';return;
+ }
+ if(mode==='signup'&&password.length<12){msg.textContent='Choose a password with at least 12 characters.';return}
+ if(!password){msg.textContent='Enter your password.';return}
  msg.textContent=mode==='signup'?'Creating account…':'Signing in…';
  let result;
  if(mode==='signup')result=await db.auth.signUp({email,password,options:{emailRedirectTo:AUTH_REDIRECT_URL}});
- else if(mode==='reset'){
-  const r=await db.auth.resetPasswordForEmail(email,{redirectTo:AUTH_REDIRECT_URL});
-  msg.textContent=r.error?r.error.message:'Password reset instructions have been sent if an account exists for this email.';return;
- } else result=await db.auth.signInWithPassword({email,password});
+ else result=await db.auth.signInWithPassword({email,password});
  if(result.error){msg.textContent=result.error.message;return}
  if(mode==='signup'&&!result.data.session){msg.textContent='Account created. Check your email for a confirmation link, then return and sign in.';return}
  const user=result.data.user;
@@ -421,6 +435,15 @@ async function authAction(mode){
  const {data:admin,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
  if(error||!admin){await db.auth.signOut();msg.textContent='Administrator access has not been assigned. If you just confirmed your email, sign out and sign in again. If this continues, contact the project owner.';return}
  adminUser=user;modal('authModal',false);hide('directory');show('admin');await loadProfiles(true);
+}
+function showPasswordResetForm(){
+ $('authPassword').value='';
+ $('authPassword').placeholder='New password (at least 12 characters)';
+ $('signInBtn').dataset.mode='update';
+ $('signInBtn').textContent='Set new password';
+ $('resetBtn').classList.add('hidden');
+ $('authMessage').textContent='Choose a new password for the administrator account.';
+ modal('authModal',true);
 }
 function openEditor(id=null){
  const p=id?profiles.find(x=>x.id===id):null;
@@ -507,7 +530,7 @@ document.addEventListener('click',async e=>{
  if(t.id==='adminBtn'){adminAccess();return}
  if(t.id==='addProfile'){openEditor();return}
  if(t.id==='signoutBtn'){await db.auth.signOut();adminUser=null;showDirectory();return}
- if(t.id==='signInBtn'){authAction('signin');return}
+ if(t.id==='signInBtn'){authAction(t.dataset.mode==='update'?'update':'signin');return}
  
  if(t.id==='resetBtn'){authAction('reset');return}
  if(t.id==='shareProfileBtn'){shareActive();return}
@@ -525,7 +548,7 @@ $('search').addEventListener('input',renderDirectory);
 $('searchBtn').addEventListener('click',renderDirectory);
 $('refreshBtn').addEventListener('click',()=>{});
 $('year').textContent=new Date().getFullYear();
-db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')adminUser=null});
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')adminUser=null;if(event==='PASSWORD_RECOVERY')showPasswordResetForm()});
 (async()=>{
  const {data:{session}}=await db.auth.getSession();
  if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL){

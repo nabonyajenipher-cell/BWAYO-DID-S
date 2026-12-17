@@ -40,6 +40,10 @@ public class MainActivity extends Activity {
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setAllowFileAccess(true);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) settings.setSafeBrowsingEnabled(true);
         web.addJavascriptInterface(new DownloadBridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -47,7 +51,11 @@ public class MainActivity extends Activity {
                 String appUrl = "file:///android_asset/index.html";
                 if (url != null && url.startsWith(appUrl)) return false;
                 try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                    Uri uri = Uri.parse(url);
+                    String scheme = uri.getScheme();
+                    if ("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme)) {
+                        startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                    }
                 } catch (Exception ignored) { }
                 return true;
             }
@@ -93,8 +101,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void saveBase64File(String base64, String mimeType, String fileName) {
             try {
+                if (base64 == null || base64.length() > 8 * 1024 * 1024) throw new Exception("Download is too large");
+                String safeMime = mimeType == null ? "" : mimeType;
+                if (!"application/json".equals(safeMime) && !"image/png".equals(safeMime)) throw new Exception("Unsupported download type");
                 byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
                 String safeName = fileName == null ? "bwayo-download" : fileName.replaceAll("[^A-Za-z0-9._-]", "_");
+                if (safeName.length() > 100) safeName = safeName.substring(0, 100);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     ContentValues values = new ContentValues();
                     values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);

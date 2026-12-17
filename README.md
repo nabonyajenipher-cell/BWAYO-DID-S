@@ -34,7 +34,7 @@ The live backend is the dedicated Supabase project BWAYO-DIDS. The client uses a
 - Anonymous visitors can read active public profiles and links and record activity.
 - Authenticated users listed in admin_users can manage profiles and links and view analytics.
 - The dids-media bucket is public for profile-photo display; only assigned administrators can upload, update or delete its objects.
-- The administrator account is confirmed and assigned in admin_users.
+- The administrator account is confirmed and assigned in admin_users. Existing administrator passwords remain valid; the sign-in form does not impose a new-password minimum. Password reset supports setting a new 12-character password.
 
 Never put a service-role key, database password or other secret in this repository.
 

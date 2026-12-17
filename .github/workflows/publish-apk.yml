@@ -1,9 +1,16 @@
 name: Publish BWAYO DID'S APK into repository
+
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - ".github/workflows/publish-apk.yml"
   workflow_dispatch:
+
 permissions:
   actions: read
   contents: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -12,16 +19,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          curl -L --fail \
+          curl --fail --location \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${GH_TOKEN}" \
-            https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17115787847/zip \
-            -o artifact.zip
+            https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17147317462/zip \
+            --output artifact.zip
           unzip -o artifact.zip -d extracted
           APK="$(find extracted -type f -name '*.apk' | head -n 1)"
           test -n "$APK"
           mkdir -p publish
           cp "$APK" publish/BWAYO-DIDS.apk
+
       - name: Commit APK to main
         run: |
           git clone "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" repo
@@ -30,5 +38,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add BWAYO-DIDS.apk
-          git commit -m "Add BWAYO DID'S APK"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "APK is already current."
+          else
+            git commit -m "Publish latest BWAYO DID'S APK"
+            git push origin HEAD:main
+          fi

@@ -1,26 +1,51 @@
-name: Build BWAYO DID'S APK
+name: Build and publish BWAYO DID'S APK
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'BWAYO-DIDS.apk'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Build installable Android APK
+        run: gradle --no-daemon clean assembleDebug
+      - name: Prepare named APK
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p publish
+          cp app/build/outputs/apk/debug/app-debug.apk publish/BWAYO-DIDS.apk
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
           name: BWAYO-DIDS-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: publish/BWAYO-DIDS.apk
           retention-days: 30
+      - name: Publish APK in repository
+        run: |
+          cp publish/BWAYO-DIDS.apk BWAYO-DIDS.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add BWAYO-DIDS.apk
+          if git diff --cached --quiet; then
+            echo "APK is already up to date."
+          else
+            git commit -m "Build and publish BWAYO DID'S APK"
+            git push
+          fi
